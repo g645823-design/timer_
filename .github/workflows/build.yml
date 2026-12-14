@@ -12,7 +12,7 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Unzip project
-        run: unzip -o FloatingTimer14s-Android-GitHub.zip -x ".github/*"
+        run: unzip -o "$(ls *.zip | head -n 1)" -x ".github/*"
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
