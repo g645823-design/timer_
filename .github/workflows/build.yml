@@ -12,16 +12,7 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Unzip project
-     run: |
-       ls -la
-       for f in *; do
-         if [ -f "$f" ] && file -b --mime-type "$f" | grep -q "zip"; then
-           unzip -o "$f" -x ".github/*"
-           exit 0
-         fi
-       done
-       echo "No zip file found!"
-       exit 1
+        run: ls -la && for f in *; do if [ -f "$f" ] && file -b --mime-type "$f" | grep -q "zip"; then unzip -o "$f" -x ".github/*" && exit 0; fi; done; echo "No zip found" && exit 1
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
